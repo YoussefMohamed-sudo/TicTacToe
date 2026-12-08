@@ -43,6 +43,7 @@ void setbkcolor(int color);
 void setcolor(int color);
 void cleardevice();
 void line(int x1, int y1, int x2, int y2);
+void rectangle(int left, int top, int right, int bottom);
 void circle(int x, int y, int radius);
 void settextstyle(int font, int direction, int charsize);
 void outtextxy(int x, int y, const char* text);

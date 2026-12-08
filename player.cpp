@@ -1,10 +1,10 @@
-
 #include "Player.h"
 
-Player::Player(string name, char symbol)
+Player::Player(string name, int id, bool oddPlayer)
 {
     this->name = name;
-    this->symbol = symbol;
+    this->id = id;
+    this->oddPlayer = oddPlayer;
 }
 
 string Player::getName() const
@@ -12,7 +12,12 @@ string Player::getName() const
     return name;
 }
 
-char Player::getSymbol() const
+int Player::getId() const
 {
-    return symbol;
+    return id;
+}
+
+bool Player::isOdd() const
+{
+    return oddPlayer;
 }

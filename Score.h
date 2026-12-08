@@ -3,17 +3,17 @@
 class Score
 {
 private:
-    int xWins;
-    int oWins;
+    int p1Wins;
+    int p2Wins;
     int draws;
 
 public:
     Score();
 
-    void addWin(char symbol);
+    void addWin(int playerId);
     void addDraw();
 
-    int getXWins() const;
-    int getOWins() const;
+    int getP1Wins() const;
+    int getP2Wins() const;
     int getDraws() const;
 };

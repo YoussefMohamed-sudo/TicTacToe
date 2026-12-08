@@ -1,10 +1,10 @@
-
 #pragma once
 
 class Board
 {
 private:
-    char cells[3][3];
+    int cells[3][3];
+    bool usedNumbers[10];
 
 public:
     Board();
@@ -13,11 +13,13 @@ public:
 
     void drawBoard();
 
-    void drawSymbol(int row, int col, char symbol);
+    void drawNumber(int row, int col, int number);
 
-    bool makeMove(int row, int col, char symbol);
+    bool makeMove(int row, int col, int number, bool isOddPlayer);
 
-    char checkWinner();
+    bool isNumberUsed(int number) const;
 
-    bool isFull();
+    bool checkWinner() const;
+
+    bool isFull() const;
 };

@@ -1,6 +1,6 @@
-
 #include "framework.h"
 #include "Board.h"
+#include <cstdio>
 
 Board::Board()
 {
@@ -13,8 +13,13 @@ void Board::resetBoard()
     {
         for (int j = 0; j < 3; j++)
         {
-            cells[i][j] = ' ';
+            cells[i][j] = 0;
         }
+    }
+
+    for (int n = 0; n < 10; n++)
+    {
+        usedNumbers[n] = false;
     }
 }
 
@@ -29,77 +34,80 @@ void Board::drawBoard()
     line(100, 300, 400, 300);
 }
 
-void Board::drawSymbol(int row, int col, char symbol)
+void Board::drawNumber(int row, int col, int number)
 {
-    int x = 150 + col * 100;
-    int y = 150 + row * 100;
+    int x = 140 + col * 100;
+    int y = 132 + row * 100;
 
-    if (symbol == 'X')
-    {
-        setcolor(RED);
+    char text[4];
+    sprintf(text, "%d", number);
 
-        line(x - 30, y - 30, x + 30, y + 30);
-        line(x + 30, y - 30, x - 30, y + 30);
-    }
-    else
-    {
-        setcolor(GREEN);
-
-        circle(x, y, 30);
-    }
+    setcolor((number % 2 != 0) ? LIGHTRED : LIGHTGREEN);
+    settextstyle(DEFAULT_FONT, HORIZ_DIR, 3);
+    outtextxy(x, y, text);
 }
 
-bool Board::makeMove(int row, int col, char symbol)
+bool Board::makeMove(int row, int col, int number, bool isOddPlayer)
 {
-    if (row < 0 || row >= 3 ||
-        col < 0 || col >= 3)
+    if (row < 0 || row >= 3 || col < 0 || col >= 3)
         return false;
 
-    if (cells[row][col] != ' ')
+    if (cells[row][col] != 0)
         return false;
 
-    cells[row][col] = symbol;
+    if (number < 1 || number > 9 || usedNumbers[number])
+        return false;
 
-    drawSymbol(row, col, symbol);
+    if ((number % 2 != 0) != isOddPlayer)
+        return false;
+
+    cells[row][col] = number;
+    usedNumbers[number] = true;
+
+    drawNumber(row, col, number);
 
     return true;
 }
 
-char Board::checkWinner()
+bool Board::isNumberUsed(int number) const
+{
+    if (number < 1 || number > 9)
+        return true;
+
+    return usedNumbers[number];
+}
+
+bool Board::checkWinner() const
 {
     for (int i = 0; i < 3; i++)
     {
-        if (cells[i][0] != ' ' &&
-            cells[i][0] == cells[i][1] &&
-            cells[i][1] == cells[i][2])
-            return cells[i][0];
+        if (cells[i][0] != 0 && cells[i][1] != 0 && cells[i][2] != 0 &&
+            cells[i][0] + cells[i][1] + cells[i][2] == 15)
+            return true;
 
-        if (cells[0][i] != ' ' &&
-            cells[0][i] == cells[1][i] &&
-            cells[1][i] == cells[2][i])
-            return cells[0][i];
+        if (cells[0][i] != 0 && cells[1][i] != 0 && cells[2][i] != 0 &&
+            cells[0][i] + cells[1][i] + cells[2][i] == 15)
+            return true;
     }
 
-    if (cells[0][0] != ' ' &&
-        cells[0][0] == cells[1][1] &&
-        cells[1][1] == cells[2][2])
-        return cells[0][0];
+    if (cells[0][0] != 0 && cells[1][1] != 0 && cells[2][2] != 0 &&
+        cells[0][0] + cells[1][1] + cells[2][2] == 15)
+        return true;
 
-    if (cells[0][2] != ' ' &&
-        cells[0][2] == cells[1][1] &&
-        cells[1][1] == cells[2][0])
-        return cells[0][2];
+    if (cells[0][2] != 0 && cells[1][1] != 0 && cells[2][0] != 0 &&
+        cells[0][2] + cells[1][1] + cells[2][0] == 15)
+        return true;
 
-    return ' ';
+    return false;
 }
 
-bool Board::isFull()
+bool Board::isFull() const
 {
     for (int i = 0; i < 3; i++)
     {
         for (int j = 0; j < 3; j++)
         {
-            if (cells[i][j] == ' ')
+            if (cells[i][j] == 0)
                 return false;
         }
     }

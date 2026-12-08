@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include "Player.h"
@@ -17,13 +16,16 @@ private:
     Score score;
 
     bool gameOver;
+    int selectedNumber;
 
     void switchPlayer();
+    void selectFirstAvailableNumber();
     void finishGame();
     void restartGame();
 
     void drawStatus(const char* message);
     void drawScore();
+    void drawNumberPalette();
 
 public:
     TicTacToe();

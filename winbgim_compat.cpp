@@ -200,6 +200,18 @@ void line(int x1, int y1, int x2, int y2) {
     presentBuffer();
 }
 
+void rectangle(int left, int top, int right, int bottom) {
+    if (!g_memDC) return;
+    HPEN pen = CreatePen(PS_SOLID, 2, g_fgColor);
+    HGDIOBJ oldPen = SelectObject(g_memDC, pen);
+    HGDIOBJ oldBrush = SelectObject(g_memDC, GetStockObject(NULL_BRUSH));
+    Rectangle(g_memDC, left, top, right, bottom);
+    SelectObject(g_memDC, oldBrush);
+    SelectObject(g_memDC, oldPen);
+    DeleteObject(pen);
+    presentBuffer();
+}
+
 void circle(int x, int y, int radius) {
     if (!g_memDC) return;
     HPEN pen = CreatePen(PS_SOLID, 2, g_fgColor);

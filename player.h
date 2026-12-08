@@ -1,4 +1,3 @@
-
 #pragma once
 #include <string>
 using namespace std;
@@ -7,11 +6,13 @@ class Player
 {
 private:
     string name;
-    char symbol;
+    int id;
+    bool oddPlayer;
 
 public:
-    Player(string name, char symbol);
+    Player(string name, int id, bool oddPlayer);
 
     string getName() const;
-    char getSymbol() const;
+    int getId() const;
+    bool isOdd() const;
 };

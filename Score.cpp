@@ -2,17 +2,17 @@
 
 Score::Score()
 {
-    xWins = 0;
-    oWins = 0;
+    p1Wins = 0;
+    p2Wins = 0;
     draws = 0;
 }
 
-void Score::addWin(char symbol)
+void Score::addWin(int playerId)
 {
-    if (symbol == 'X')
-        xWins++;
-    else if (symbol == 'O')
-        oWins++;
+    if (playerId == 1)
+        p1Wins++;
+    else if (playerId == 2)
+        p2Wins++;
 }
 
 void Score::addDraw()
@@ -20,14 +20,14 @@ void Score::addDraw()
     draws++;
 }
 
-int Score::getXWins() const
+int Score::getP1Wins() const
 {
-    return xWins;
+    return p1Wins;
 }
 
-int Score::getOWins() const
+int Score::getP2Wins() const
 {
-    return oWins;
+    return p2Wins;
 }
 
 int Score::getDraws() const
